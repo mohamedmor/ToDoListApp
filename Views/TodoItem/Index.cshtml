@@ -1,0 +1,72 @@
+@model IEnumerable<ToDoListApp.Models.TodoItem>
+@{
+    ViewData["Title"] = "Tasks";
+    var currentPage = (int)ViewBag.CurrentPage;
+    var totalPages = (int)ViewBag.TotalPages;
+    string searchDeadline = ViewBag.SearchDeadline;
+}
+
+<div class="content-card mx-auto" style="max-width: 960px;">
+    <h2 class="mb-3">TodoItem List</h2>
+
+    <a class="btn btn-primary mb-3" asp-action="Create">Add New Task</a>
+
+    <form method="get" asp-action="Index" class="d-flex mb-3" style="gap: 8px;">
+        <input type="date" name="SearchDeadline" value="@searchDeadline" class="form-control" style="max-width: 220px;" />
+        <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+
+    <table class="table table-bordered align-middle">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Deadline</th>
+                <th>File</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                var isUrgent = item.Deadline.Date <= DateTime.Now.Date.AddDays(1);
+                <tr class="@(isUrgent ? "table-danger" : "")">
+                    <td>@item.Title</td>
+                    <td>@item.Description</td>
+                    <td class="@(isUrgent ? "text-danger" : "")">@item.Deadline.ToString("yyyy-MM-dd HH:mm")</td>
+                    <td>
+                        @if (!string.IsNullOrEmpty(item.FilePath))
+                        {
+                            <a class="btn btn-success btn-sm" asp-action="Download" asp-route-id="@item.Id">Download</a>
+                        }
+                    </td>
+                    <td>
+                        <a class="btn btn-warning btn-sm" asp-action="Edit" asp-route-id="@item.Id">Edit</a>
+                        <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline"
+                              onsubmit="return confirm('Delete this task?');">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <nav>
+        <ul class="pagination">
+            <li class="page-item @(currentPage <= 1 ? "disabled" : "")">
+                <a class="page-link" asp-action="Index" asp-route-CurrentPage="@(currentPage - 1)" asp-route-SearchDeadline="@searchDeadline">Previous</a>
+            </li>
+            @for (int i = 1; i <= totalPages; i++)
+            {
+                <li class="page-item @(i == currentPage ? "active" : "")">
+                    <a class="page-link" asp-action="Index" asp-route-CurrentPage="@i" asp-route-SearchDeadline="@searchDeadline">@i</a>
+                </li>
+            }
+            <li class="page-item @(currentPage >= totalPages ? "disabled" : "")">
+                <a class="page-link" asp-action="Index" asp-route-CurrentPage="@(currentPage + 1)" asp-route-SearchDeadline="@searchDeadline">Next</a>
+            </li>
+        </ul>
+    </nav>
+</div>

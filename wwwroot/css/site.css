@@ -1,0 +1,18 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.page-background {
+    min-height: calc(100vh - 56px);
+    background-color: #f4f1ee;
+    display: flex;
+    align-items: center;
+}
+
+.content-card {
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 12px;
+    padding: 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}

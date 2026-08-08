@@ -1,0 +1,44 @@
+@model ToDoListApp.Models.TodoItem
+@{
+    ViewData["Title"] = "Edit Task";
+}
+
+<div class="content-card mx-auto" style="max-width: 700px;">
+    <h2 class="mb-3">Edit Task</h2>
+
+    <form asp-action="Edit" method="post" enctype="multipart/form-data">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Id" />
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label">Title</label>
+            <input asp-for="Title" class="form-control" />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label">Description</label>
+            <textarea asp-for="Description" class="form-control"></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Deadline" class="form-label">Deadline</label>
+            <input asp-for="Deadline" type="datetime-local" class="form-control" />
+            <span asp-validation-for="Deadline" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">File</label>
+            @if (!string.IsNullOrEmpty(Model.FileName))
+            {
+                <p class="mb-1">Current file: <strong>@Model.FileName</strong></p>
+            }
+            <input type="file" name="UploadFile" class="form-control" />
+            <small class="text-muted">Leave empty to keep the current file.</small>
+        </div>
+
+        <button type="submit" class="btn btn-success">Save</button>
+        <a class="btn btn-secondary" asp-action="Index">Back</a>
+    </form>
+</div>
